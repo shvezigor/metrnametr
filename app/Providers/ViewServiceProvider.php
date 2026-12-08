@@ -27,6 +27,11 @@ class ViewServiceProvider extends ServiceProvider
     public function boot()
     {
         View::composer('*', function ($view) {
+            // Product cards do not render the menu. Avoid fetching it for each card.
+            if ($view->name() === 'client.products.shared.card-type') {
+                return;
+            }
+
             $catalog = Catalog::published()->get();
             $types = Type::get();
             $view
