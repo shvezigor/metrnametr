@@ -20,7 +20,7 @@ class MainController extends Controller
 {
     public function index() {
 
-        $products = Product::published()->orderBy('created_at', 'DESC')->limit(8)->get();
+        $products = Product::published()->with('categories.type')->orderBy('created_at', 'DESC')->limit(8)->get();
         $articles = Article::published()->orderBy('created_at', 'DESC')->limit(9)->get();
 
         $slides = Product::published()->slider()->whereHas('categories', function($q) {

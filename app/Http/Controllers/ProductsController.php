@@ -6,6 +6,7 @@ use App\Models\Catalog;
 use App\Models\Product;
 use App\Models\Category;
 use App\Models\Size;
+use App\Support\ProductPresentation;
 use App\Support\SeoContent;
 use Illuminate\Http\Request;
 
@@ -85,6 +86,7 @@ class ProductsController extends Controller
         }
 
         $listOfProducts = $listOfProducts
+            ->with('categories.type')
             ->orderBy('created_at', 'DESC')
             ->paginate(12);
 
@@ -146,15 +148,19 @@ class ProductsController extends Controller
             abort(404);
         }
 
-        $list = Product::published()->orderBy('created_at', 'DESC')->limit(8)->get();
+        $list = Product::published()->with('categories.type')->orderBy('created_at', 'DESC')->limit(8)->get();
+
+        $kind = ProductPresentation::kind($product);
+        $faq = SeoContent::productFaq($product, $kind);
 
         return view('client.products.show')
             ->with('product', $product)
             ->with('description', SeoContent::productMetaDescription($product))
             ->with('keywords', $product->keywords)
             ->with('list', $list)
-            ->with('extra', SeoContent::productExtraFor($product))
-            ->with('faq', SeoContent::productFaq($product))
+            ->with('productKind', $kind)
+            ->with('extra', SeoContent::productExtraFor($product, $kind))
+            ->with('faq', $faq)
             ->with('ogType', 'product')
             ->with('ogImage', SeoContent::ogImageFor($product, $product->cover))
             ->with('canonical', SeoContent::canonicalFor($product, $product->location))
@@ -165,7 +171,7 @@ class ProductsController extends Controller
                     '/catalog' => 'Каталог',
                     $product->location => $product->title,
                 ]),
-                SeoContent::faqSchema(SeoContent::productFaq($product)),
+                SeoContent::faqSchema($faq),
             ])
             ->with('breadcrumbs', [
                 route('catalog') => 'Каталог',

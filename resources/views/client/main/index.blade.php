@@ -282,12 +282,7 @@
 
                             <div class="title-box">
                                 <a href="{{ $product->location }}">{{ $product->title }}</a>
-                                <div class="product-card-type">Вхідні / технічні двері</div>
-                                <div class="product-card-badges">
-                                    <span>ДСТУ</span>
-                                    <span>Гарантія</span>
-                                    <span>Покриття</span>
-                                </div>
+                                @include('client.products.shared.card-type', ['cardProduct' => $product])
                                 <div class="product-card-actions">
                                     <a href="{{ $product->location }}" class="product-card-details">Детальніше</a>
                                     <a href="#order-form" class="product-card-consult" data-toggle="modal" data-target="#order-form" data-id="{{$product->id}}">Запитати ціну</a>

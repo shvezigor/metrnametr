@@ -166,9 +166,10 @@ class SeoContent
         return is_array($decoded) ? $decoded : [];
     }
 
-    public static function productFaq(Product $product)
+    public static function productFaq(Product $product, $kind = null)
     {
-        return self::decodedList($product->faq) ?: self::faq('door_faq');
+        return self::decodedList($product->faq)
+            ?: (($kind ?? ProductPresentation::kind($product)) === ProductPresentation::ENTRY ? self::faq('door_faq') : []);
     }
 
     public static function articleFaq(Article $article)
@@ -176,11 +177,20 @@ class SeoContent
         return self::decodedList($article->faq);
     }
 
-    public static function productExtraFor(Product $product)
+    public static function productExtraFor(Product $product, $kind = null)
     {
         $extra = self::decodedList($product->extra_fields);
 
-        return array_replace_recursive(self::productExtra(), $extra);
+        if (($kind ?? ProductPresentation::kind($product)) === ProductPresentation::ENTRY) {
+            return array_replace_recursive(self::productExtra(), $extra);
+        }
+
+        // Do not invent specifications for indoor, technical or unidentified models.
+        return array_replace([
+            'audience' => 'Для підбору дверей уточніть розміри отвору й потрібну комплектацію.',
+            'benefits' => ['Можна уточнити покриття, колір і комплектацію перед замовленням.'],
+            'specs' => [],
+        ], array_intersect_key($extra, array_flip(['audience', 'benefits', 'specs'])));
     }
 
     public static function productSpecifications(Product $product)
