@@ -211,7 +211,7 @@
 
                                         <div class="img-box product-image product-item">
                                             <a href="{{ $item->location }}">
-                                                <img src="{{ $item->cover }}" alt="Вхідні металеві двері {{ $item->title }}" title="{{ $item->title }}" loading="lazy">
+                                                <img src="{{ $item->cover }}" alt="{{ $item->title }}" title="{{ $item->title }}" loading="lazy">
                                             </a>
                                         </div>
 
