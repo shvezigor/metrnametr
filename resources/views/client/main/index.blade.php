@@ -261,7 +261,7 @@
 
                                 <div class="img-box product-image product-item">
                                     <a href="{{ $product->location }}">
-                                        <img src="{{ $product->cover }}" alt="Металеві двері з утепленням для будинку або квартири {{ $product->title }}" title="{{ $product->title }}" loading="lazy">
+                                        <img src="{{ $product->cover }}" alt="{{ $product->title }}" title="{{ $product->title }}" loading="lazy">
                                     </a>
                                 </div>
 
